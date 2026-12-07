@@ -3,10 +3,36 @@
 Data: RDD2022 (Japan, India, Norway), train folders only (the official test images have no labels).
 Patches: one square crop per box (10% margin, resized to 224x224) for classes D00, D10, D20, D40.
 Split: by source photo, about 70/15/15 within each country, seed 0. Training capped at 1,500 patches per class; dev and test are not capped.
-The patch images are on Google Drive (too large for GitHub); samples/ has 3 example patches per class.
+The patch images are on Google Drive (too large for GitHub): https://drive.google.com/file/d/17hruEEXaUr4MFu_HD6nwN9BnqPYTB3gk/view
+`samples/` has 3 example patches per class.
 
 Scripts: count_labels.py, make_patches.py, make_splits.py (run in that order).
 Files: boxes.csv (every labeled box), meta.csv (one row per patch), splits.csv (split column), splits_counts_*.csv.
+
+## How to reproduce
+
+The scripts were written for Google Colab, so `ROOT`, `OUT` and the `/content/repo/P1/` output paths at the top of
+`count_labels.py` and `make_patches.py` must be edited to your own folders before running them elsewhere.
+`ROOT` is the folder that holds `Japan/`, `India/` and `Norway/` from the RDD2022 download.
+
+    python P1/count_labels.py
+    python P1/make_patches.py
+    python P1/make_splits.py --meta P1/meta.csv --out P1/splits.csv
+
+To skip these steps, download the patch archive above and use the committed `splits.csv`.
+
+## Data checks
+
+- 44,186 boxes in the XML files; 34,530 are in the four classes, taken from 14,037 photos.
+- One box under 2 pixels wide or tall is skipped, so there are 34,529 patches in `meta.csv`.
+- After capping training at 1,500 per class there are 16,111 patches: 6,000 train, 5,161 dev, 4,950 test.
+- No source photo appears in more than one split, and no patch path is repeated.
+
+## Limitations of the data
+
+- India has very few D10 patches (20 train, 15 dev, 13 test), so any India per-class or D10 number rests on a small sample.
+- Training is capped at 1,500 per class, so dev and test class mixes differ from training (D00 is 42% of dev).
+- Labels come from the XML boxes and are treated as ground truth; some are ambiguous (for example a very large box around a whole street scene).
 
 ## All labels found in the XML files (boxes, before filtering)
 ~~~
