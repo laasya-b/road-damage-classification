@@ -1,0 +1,228 @@
+{
+  "n": 4950,
+  "temperature": 1.3250944978759625,
+  "review_threshold": 0.6609041784589772,
+  "overall": {
+    "count": 4950,
+    "accuracy": 0.8103030303030303,
+    "macro_f1": 0.8038102375512662,
+    "nll": 0.5177950364943633,
+    "ece_15": 0.018735926324479804,
+    "brier_multiclass": 0.27251147608571424,
+    "recall_per_class": {
+      "D00": 0.813326800587947,
+      "D10": 0.8099273607748184,
+      "D20": 0.784206411258796,
+      "D40": 0.8445273631840796
+    },
+    "confusion_matrix": [
+      [
+        1660,
+        179,
+        103,
+        99
+      ],
+      [
+        77,
+        669,
+        66,
+        14
+      ],
+      [
+        144,
+        80,
+        1003,
+        52
+      ],
+      [
+        55,
+        19,
+        51,
+        679
+      ]
+    ]
+  },
+  "triage": {
+    "count": 4950,
+    "accepted": 3833,
+    "reviewed": 1117,
+    "coverage": 0.7743434343434343,
+    "review_fraction": 0.22565656565656567,
+    "accepted_accuracy": 0.8932950691364466,
+    "error_capture_rate": 0.564430244941427,
+    "accepted_errors": 409,
+    "pothole_recall_before_triage": 0.8445273631840796,
+    "potholes_correctly_classified_and_accepted_fraction": 0.7587064676616916,
+    "pothole_review_fraction": 0.17412935323383086
+  },
+  "per_country": {
+    "India": {
+      "n": 930,
+      "metrics": {
+        "count": 930,
+        "accuracy": 0.7881720430107527,
+        "macro_f1": 0.6474023457277737,
+        "nll": 0.5741875961541177,
+        "ece_15": 0.05285859647052611,
+        "brier_multiclass": 0.29986969371901906,
+        "recall_per_class": {
+          "D00": 0.6359649122807017,
+          "D10": 0.3076923076923077,
+          "D20": 0.8098591549295775,
+          "D40": 0.8740740740740741
+        },
+        "confusion_matrix": [
+          [
+            145,
+            6,
+            34,
+            43
+          ],
+          [
+            3,
+            4,
+            4,
+            2
+          ],
+          [
+            25,
+            3,
+            230,
+            26
+          ],
+          [
+            18,
+            6,
+            27,
+            354
+          ]
+        ]
+      },
+      "triage": {
+        "count": 930,
+        "accepted": 720,
+        "reviewed": 210,
+        "coverage": 0.7741935483870968,
+        "review_fraction": 0.22580645161290322,
+        "accepted_accuracy": 0.8777777777777778,
+        "error_capture_rate": 0.5532994923857868,
+        "accepted_errors": 88,
+        "pothole_recall_before_triage": 0.8740740740740741,
+        "potholes_correctly_classified_and_accepted_fraction": 0.8049382716049382,
+        "pothole_review_fraction": 0.1506172839506173
+      }
+    },
+    "Japan": {
+      "n": 2424,
+      "metrics": {
+        "count": 2424,
+        "accuracy": 0.790016501650165,
+        "macro_f1": 0.7897639561331328,
+        "nll": 0.5690720980192358,
+        "ece_15": 0.019733289786029236,
+        "brier_multiclass": 0.30063569985615046,
+        "recall_per_class": {
+          "D00": 0.7140549273021002,
+          "D10": 0.8228980322003577,
+          "D20": 0.7958515283842795,
+          "D40": 0.8606060606060606
+        },
+        "confusion_matrix": [
+          [
+            442,
+            87,
+            50,
+            40
+          ],
+          [
+            29,
+            460,
+            59,
+            11
+          ],
+          [
+            87,
+            76,
+            729,
+            24
+          ],
+          [
+            16,
+            10,
+            20,
+            284
+          ]
+        ]
+      },
+      "triage": {
+        "count": 2424,
+        "accepted": 1804,
+        "reviewed": 620,
+        "coverage": 0.7442244224422442,
+        "review_fraction": 0.25577557755775576,
+        "accepted_accuracy": 0.8786031042128604,
+        "error_capture_rate": 0.5697445972495089,
+        "accepted_errors": 219,
+        "pothole_recall_before_triage": 0.8606060606060606,
+        "potholes_correctly_classified_and_accepted_fraction": 0.7696969696969697,
+        "pothole_review_fraction": 0.1606060606060606
+      }
+    },
+    "Norway": {
+      "n": 1596,
+      "metrics": {
+        "count": 1596,
+        "accuracy": 0.8540100250626567,
+        "macro_f1": 0.7201187262244968,
+        "nll": 0.4070552635495872,
+        "ece_15": 0.03327392058449892,
+        "brier_multiclass": 0.21385467106158462,
+        "recall_per_class": {
+          "D00": 0.8986599664991625,
+          "D10": 0.8070866141732284,
+          "D20": 0.5569620253164557,
+          "D40": 0.5942028985507246
+        },
+        "confusion_matrix": [
+          [
+            1073,
+            86,
+            19,
+            16
+          ],
+          [
+            45,
+            205,
+            3,
+            1
+          ],
+          [
+            32,
+            1,
+            44,
+            2
+          ],
+          [
+            21,
+            3,
+            4,
+            41
+          ]
+        ]
+      },
+      "triage": {
+        "count": 1596,
+        "accepted": 1309,
+        "reviewed": 287,
+        "coverage": 0.8201754385964912,
+        "review_fraction": 0.17982456140350878,
+        "accepted_accuracy": 0.922077922077922,
+        "error_capture_rate": 0.5622317596566524,
+        "accepted_errors": 102,
+        "pothole_recall_before_triage": 0.5942028985507246,
+        "potholes_correctly_classified_and_accepted_fraction": 0.43478260869565216,
+        "pothole_review_fraction": 0.37681159420289856
+      }
+    }
+  }
+}

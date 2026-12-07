@@ -1,0 +1,17 @@
+{
+  "mode": "logits",
+  "split": "dev",
+  "final_test": false,
+  "checkpoint_verified": false,
+  "source_logits_sha256": "6d01eab5034d036b309c172828ad7c8f7e8a61aeac16c1f6c29494474acd5e3f",
+  "settings_sha256": "0a446f1a0566d98e14e0b58c0cc3e23a3eb5a3e0abe1181a5d933d1ef8178bae",
+  "split_sha256": "f7db4aa0ecde488a3cd6fbe1183aad8e3982760ad92268816c56032a30026e44",
+  "validation_scope": "Saved dev scores only; image inference pending selected checkpoint.",
+  "rows": 5161,
+  "review_count": 1204,
+  "review_rate": 0.2332881224568882,
+  "temperature": 1.3250944978759625,
+  "review_threshold": 0.6609041784589772,
+  "rule": "human_review if calibrated_confidence < review_threshold",
+  "note": "Review routing is not a repair-severity or repair-urgency estimate."
+}

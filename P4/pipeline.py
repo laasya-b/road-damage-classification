@@ -217,6 +217,7 @@ def main():
     images.add_argument("--reference-logits", default="P3/results/selected_dev_logits.csv")
     images.add_argument("--checkpoint-validation", help="Receipt from a successful dev image run.")
     images.add_argument("--allow-final-test", action="store_true")
+    images.add_argument("--logit-tolerance", type=float, default=None, help="Dev check only: absolute logit tolerance replacing the strict default (1e-3). Also requires 99.5%% same predicted class. Recorded in output metadata.")
     for command in (replay, images):
         command.add_argument("--settings", default="P4/results/settings.json")
         command.add_argument("--splits", default="P1/splits.csv")
@@ -271,10 +272,18 @@ def main():
                 check_membership(reference_rows, rows)
                 by_path = {r["path"]: reference[i] for i, r in enumerate(reference_rows)}
                 reference = np.stack([by_path[r["path"]] for r in rows])
-                if not np.allclose(logits, reference, rtol=1e-3, atol=1e-3):
+                tol = args.logit_tolerance
+                close = (np.allclose(logits, reference, rtol=1e-3, atol=1e-3) if tol is None else
+                         np.allclose(logits, reference, rtol=0.0, atol=tol)
+                         and (logits.argmax(1) == reference.argmax(1)).mean() >= 0.995)
+                if not close:
                     raise ValueError("Checkpoint/preprocessing does not reproduce selected dev logits "
                                      f"(max absolute difference {np.max(np.abs(logits-reference)):.6g}). "
                                      "Confirm the exact P3 layer4 seed-0 checkpoint and patch files.")
+            metadata["logit_tolerance"] = args.logit_tolerance if args.split == "dev" else None
+            if args.split == "dev" and args.logit_tolerance is not None:
+                metadata["dev_max_abs_logit_difference"] = float(np.max(np.abs(logits - reference)))
+                metadata["dev_same_class_fraction"] = float((logits.argmax(1) == reference.argmax(1)).mean())
             rows = [dict(row, **{f"logit_{c}": float(logits[i, j]) for j, c in enumerate(CLASSES)})
                     for i, row in enumerate(rows)]
             metadata.update(split=args.split, checkpoint_sha256=checkpoint_hash,

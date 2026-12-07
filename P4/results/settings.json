@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "classes": [
+    "D00",
+    "D10",
+    "D20",
+    "D40"
+  ],
+  "temperature": 1.3250944978759625,
+  "review_threshold": 0.6609041784589772,
+  "model": {
+    "variant": "layer4",
+    "seed": 0,
+    "hidden": 256,
+    "dropout": 0.3,
+    "unfreeze_layer4": true,
+    "checkpoint_source": "/home/jonat/CS539/road-damage-classification/P3/runs/layer4_seed0/best_model.pt",
+    "checkpoint_sha256": null,
+    "dev_logits_sha256": "6d01eab5034d036b309c172828ad7c8f7e8a61aeac16c1f6c29494474acd5e3f"
+  },
+  "selection": {
+    "target_accuracy": 0.9,
+    "min_accepted": 100,
+    "status": "target_met",
+    "rule": "maximum dev coverage with accepted accuracy >= target; equal confidence stays together",
+    "review_rule": "human_review if max(softmax(logits / temperature)) < review_threshold",
+    "scope": "provisional empirical dev policy; not a future-accuracy guarantee"
+  },
+  "provenance": {
+    "split_sha256": "f7db4aa0ecde488a3cd6fbe1183aad8e3982760ad92268816c56032a30026e44",
+    "dev_logits_sha256": "6d01eab5034d036b309c172828ad7c8f7e8a61aeac16c1f6c29494474acd5e3f",
+    "p3_summary_sha256": "61e56821fbd18658822d55199af7afcf6d92045a48b2335d5af70e4470a4b867",
+    "model_metrics_sha256": "38b1500f1ebe83a09ef01ad9b1afaef44c1d5f8bf69da6bb95082bc5ffd3ff75",
+    "calibration_code_sha256": "22a511c27aa8565718564154aacac2250c5e803c254fb72118a10b125cb86b49",
+    "fit_partition": "dev",
+    "final_test_evaluated_by_p4": false,
+    "temperature_objective": "unweighted mean negative log likelihood",
+    "temperature_bounds": [
+      0.01,
+      100.0
+    ]
+  }
+}

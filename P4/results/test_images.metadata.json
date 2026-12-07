@@ -1,0 +1,21 @@
+{
+  "mode": "images",
+  "settings_sha256": "0a446f1a0566d98e14e0b58c0cc3e23a3eb5a3e0abe1181a5d933d1ef8178bae",
+  "split_sha256": "f7db4aa0ecde488a3cd6fbe1183aad8e3982760ad92268816c56032a30026e44",
+  "final_test": true,
+  "logit_tolerance": null,
+  "split": "test",
+  "checkpoint_sha256": "d12c033bab907645a1e152b80a4e6362c92017622ff605a8d40861fadf37d6a1",
+  "checkpoint_verified": true,
+  "pipeline_sha256": "9a9634130410e37a1f45bde5c60386d436d82420e0996ff675ff3c3979369962",
+  "trainer_sha256": "d5d7be6c52e56f2f44d2f550615ebe2a0ec0c33605a43c3b39c4539747ac914b",
+  "preprocessing": "P1 precomputed patches + P2 eval transform",
+  "boxes_sha256": null,
+  "rows": 4950,
+  "review_count": 1117,
+  "review_rate": 0.22565656565656567,
+  "temperature": 1.3250944978759625,
+  "review_threshold": 0.6609041784589772,
+  "rule": "human_review if calibrated_confidence < review_threshold",
+  "note": "Review routing is not a repair-severity or repair-urgency estimate."
+}

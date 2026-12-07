@@ -1,0 +1,779 @@
+{
+  "evaluation_scope": "development fitting/selection diagnostics, not held-out evaluation",
+  "temperature": 1.3250944978759625,
+  "review_threshold": 0.6609041784589772,
+  "temperature_at_search_boundary": false,
+  "raw": {
+    "count": 5161,
+    "accuracy": 0.8211586901763224,
+    "macro_f1": 0.8165820336549664,
+    "nll": 0.5069158200566118,
+    "ece_15": 0.045494695103268576,
+    "brier_multiclass": 0.2638285629621709,
+    "recall_per_class": {
+      "D00": 0.8212290502793296,
+      "D10": 0.8133333333333334,
+      "D20": 0.7708978328173375,
+      "D40": 0.9086479902557856
+    },
+    "confusion_matrix": [
+      [
+        1764,
+        180,
+        104,
+        100
+      ],
+      [
+        83,
+        732,
+        65,
+        20
+      ],
+      [
+        143,
+        105,
+        996,
+        48
+      ],
+      [
+        40,
+        15,
+        20,
+        746
+      ]
+    ]
+  },
+  "calibrated": {
+    "count": 5161,
+    "accuracy": 0.8211586901763224,
+    "macro_f1": 0.8165820336549664,
+    "nll": 0.4863243296182684,
+    "ece_15": 0.012299225778930866,
+    "brier_multiclass": 0.26004362148670596,
+    "recall_per_class": {
+      "D00": 0.8212290502793296,
+      "D10": 0.8133333333333334,
+      "D20": 0.7708978328173375,
+      "D40": 0.9086479902557856
+    },
+    "confusion_matrix": [
+      [
+        1764,
+        180,
+        104,
+        100
+      ],
+      [
+        83,
+        732,
+        65,
+        20
+      ],
+      [
+        143,
+        105,
+        996,
+        48
+      ],
+      [
+        40,
+        15,
+        20,
+        746
+      ]
+    ]
+  },
+  "triage": {
+    "count": 5161,
+    "accepted": 3957,
+    "reviewed": 1204,
+    "coverage": 0.7667118775431118,
+    "review_fraction": 0.2332881224568882,
+    "accepted_accuracy": 0.900176901693202,
+    "error_capture_rate": 0.5720476706392199,
+    "accepted_errors": 395,
+    "pothole_recall_before_triage": 0.9086479902557856,
+    "potholes_correctly_classified_and_accepted_fraction": 0.8185140073081608,
+    "pothole_review_fraction": 0.14372716199756394
+  },
+  "groups": {
+    "country": {
+      "India": {
+        "raw": {
+          "count": 973,
+          "accuracy": 0.8088386433710175,
+          "macro_f1": 0.6727060637792839,
+          "nll": 0.5199907294255819,
+          "ece_15": 0.05342724915074581,
+          "brier_multiclass": 0.2703380925844669,
+          "recall_per_class": {
+            "D00": 0.6695652173913044,
+            "D10": 0.3333333333333333,
+            "D20": 0.7910447761194029,
+            "D40": 0.9236641221374046
+          },
+          "confusion_matrix": [
+            [
+              154,
+              7,
+              28,
+              41
+            ],
+            [
+              1,
+              5,
+              6,
+              3
+            ],
+            [
+              35,
+              5,
+              265,
+              30
+            ],
+            [
+              10,
+              3,
+              17,
+              363
+            ]
+          ]
+        },
+        "calibrated": {
+          "count": 973,
+          "accuracy": 0.8088386433710175,
+          "macro_f1": 0.6727060637792839,
+          "nll": 0.4999157585834914,
+          "ece_15": 0.022574583036670752,
+          "brier_multiclass": 0.26583196980611723,
+          "recall_per_class": {
+            "D00": 0.6695652173913044,
+            "D10": 0.3333333333333333,
+            "D20": 0.7910447761194029,
+            "D40": 0.9236641221374046
+          },
+          "confusion_matrix": [
+            [
+              154,
+              7,
+              28,
+              41
+            ],
+            [
+              1,
+              5,
+              6,
+              3
+            ],
+            [
+              35,
+              5,
+              265,
+              30
+            ],
+            [
+              10,
+              3,
+              17,
+              363
+            ]
+          ]
+        },
+        "triage": {
+          "count": 973,
+          "accepted": 731,
+          "reviewed": 242,
+          "coverage": 0.7512846865364851,
+          "review_fraction": 0.24871531346351491,
+          "accepted_accuracy": 0.908344733242134,
+          "error_capture_rate": 0.6397849462365591,
+          "accepted_errors": 67,
+          "pothole_recall_before_triage": 0.9236641221374046,
+          "potholes_correctly_classified_and_accepted_fraction": 0.8498727735368957,
+          "pothole_review_fraction": 0.12468193384223919
+        }
+      },
+      "Japan": {
+        "raw": {
+          "count": 2462,
+          "accuracy": 0.8013809910641755,
+          "macro_f1": 0.8051497068082168,
+          "nll": 0.5779342270345785,
+          "ece_15": 0.053550825676730376,
+          "brier_multiclass": 0.2973207310408027,
+          "recall_per_class": {
+            "D00": 0.7084745762711865,
+            "D10": 0.8284313725490197,
+            "D20": 0.7883538633818589,
+            "D40": 0.9373297002724795
+          },
+          "confusion_matrix": [
+            [
+              418,
+              81,
+              52,
+              39
+            ],
+            [
+              33,
+              507,
+              56,
+              16
+            ],
+            [
+              75,
+              96,
+              704,
+              18
+            ],
+            [
+              11,
+              10,
+              2,
+              344
+            ]
+          ]
+        },
+        "calibrated": {
+          "count": 2462,
+          "accuracy": 0.8013809910641755,
+          "macro_f1": 0.8051497068082168,
+          "nll": 0.5493998387027568,
+          "ece_15": 0.01945595522682204,
+          "brier_multiclass": 0.2922119310887162,
+          "recall_per_class": {
+            "D00": 0.7084745762711865,
+            "D10": 0.8284313725490197,
+            "D20": 0.7883538633818589,
+            "D40": 0.9373297002724795
+          },
+          "confusion_matrix": [
+            [
+              418,
+              81,
+              52,
+              39
+            ],
+            [
+              33,
+              507,
+              56,
+              16
+            ],
+            [
+              75,
+              96,
+              704,
+              18
+            ],
+            [
+              11,
+              10,
+              2,
+              344
+            ]
+          ]
+        },
+        "triage": {
+          "count": 2462,
+          "accepted": 1816,
+          "reviewed": 646,
+          "coverage": 0.7376116978066612,
+          "review_fraction": 0.26238830219333875,
+          "accepted_accuracy": 0.8838105726872246,
+          "error_capture_rate": 0.5685071574642127,
+          "accepted_errors": 211,
+          "pothole_recall_before_triage": 0.9373297002724795,
+          "potholes_correctly_classified_and_accepted_fraction": 0.8337874659400545,
+          "pothole_review_fraction": 0.14168937329700274
+        }
+      },
+      "Norway": {
+        "raw": {
+          "count": 1726,
+          "accuracy": 0.8563151796060255,
+          "macro_f1": 0.6881217388305788,
+          "nll": 0.39824304786903275,
+          "ece_15": 0.036121799581608265,
+          "brier_multiclass": 0.2123850576712754,
+          "recall_per_class": {
+            "D00": 0.8975903614457831,
+            "D10": 0.8058608058608059,
+            "D20": 0.421875,
+            "D40": 0.639344262295082
+          },
+          "confusion_matrix": [
+            [
+              1192,
+              92,
+              24,
+              20
+            ],
+            [
+              49,
+              220,
+              3,
+              1
+            ],
+            [
+              33,
+              4,
+              27,
+              0
+            ],
+            [
+              19,
+              2,
+              1,
+              39
+            ]
+          ]
+        },
+        "calibrated": {
+          "count": 1726,
+          "accuracy": 0.8563151796060255,
+          "macro_f1": 0.6881217388305788,
+          "nll": 0.3886902834136494,
+          "ece_15": 0.02669558671870915,
+          "brier_multiclass": 0.21089504607828397,
+          "recall_per_class": {
+            "D00": 0.8975903614457831,
+            "D10": 0.8058608058608059,
+            "D20": 0.421875,
+            "D40": 0.639344262295082
+          },
+          "confusion_matrix": [
+            [
+              1192,
+              92,
+              24,
+              20
+            ],
+            [
+              49,
+              220,
+              3,
+              1
+            ],
+            [
+              33,
+              4,
+              27,
+              0
+            ],
+            [
+              19,
+              2,
+              1,
+              39
+            ]
+          ]
+        },
+        "triage": {
+          "count": 1726,
+          "accepted": 1410,
+          "reviewed": 316,
+          "coverage": 0.816917728852839,
+          "review_fraction": 0.18308227114716108,
+          "accepted_accuracy": 0.9170212765957447,
+          "error_capture_rate": 0.5282258064516129,
+          "accepted_errors": 117,
+          "pothole_recall_before_triage": 0.639344262295082,
+          "potholes_correctly_classified_and_accepted_fraction": 0.5245901639344263,
+          "pothole_review_fraction": 0.2786885245901639
+        }
+      }
+    },
+    "label": {
+      "D00": {
+        "raw": {
+          "count": 2148,
+          "accuracy": 0.8212290502793296,
+          "macro_f1": 0.2254601226993865,
+          "nll": 0.48570662134481857,
+          "ece_15": 0.03606519284615851,
+          "brier_multiclass": 0.2627851091708692,
+          "recall_per_class": {
+            "D00": 0.8212290502793296,
+            "D10": null,
+            "D20": null,
+            "D40": null
+          },
+          "confusion_matrix": [
+            [
+              1764,
+              180,
+              104,
+              100
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "calibrated": {
+          "count": 2148,
+          "accuracy": 0.8212290502793296,
+          "macro_f1": 0.2254601226993865,
+          "nll": 0.4788305568649134,
+          "ece_15": 0.021873244497667362,
+          "brier_multiclass": 0.2608203336631078,
+          "recall_per_class": {
+            "D00": 0.8212290502793296,
+            "D10": null,
+            "D20": null,
+            "D40": null
+          },
+          "confusion_matrix": [
+            [
+              1764,
+              180,
+              104,
+              100
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "triage": {
+          "count": 2148,
+          "accepted": 1593,
+          "reviewed": 555,
+          "coverage": 0.7416201117318436,
+          "review_fraction": 0.25837988826815644,
+          "accepted_accuracy": 0.9045825486503453,
+          "error_capture_rate": 0.6041666666666666,
+          "accepted_errors": 152,
+          "pothole_recall_before_triage": null,
+          "potholes_correctly_classified_and_accepted_fraction": null,
+          "pothole_review_fraction": null
+        }
+      },
+      "D10": {
+        "raw": {
+          "count": 900,
+          "accuracy": 0.8133333333333334,
+          "macro_f1": 0.22426470588235295,
+          "nll": 0.5564610226810546,
+          "ece_15": 0.05965425462917595,
+          "brier_multiclass": 0.2775589493095547,
+          "recall_per_class": {
+            "D00": null,
+            "D10": 0.8133333333333334,
+            "D20": null,
+            "D40": null
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              83,
+              732,
+              65,
+              20
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "calibrated": {
+          "count": 900,
+          "accuracy": 0.8133333333333334,
+          "macro_f1": 0.22426470588235295,
+          "nll": 0.5212427131902866,
+          "ece_15": 0.039445760335816045,
+          "brier_multiclass": 0.2736012173713189,
+          "recall_per_class": {
+            "D00": null,
+            "D10": 0.8133333333333334,
+            "D20": null,
+            "D40": null
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              83,
+              732,
+              65,
+              20
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "triage": {
+          "count": 900,
+          "accepted": 706,
+          "reviewed": 194,
+          "coverage": 0.7844444444444445,
+          "review_fraction": 0.21555555555555556,
+          "accepted_accuracy": 0.8909348441926346,
+          "error_capture_rate": 0.5416666666666666,
+          "accepted_errors": 77,
+          "pothole_recall_before_triage": null,
+          "potholes_correctly_classified_and_accepted_fraction": null,
+          "pothole_review_fraction": null
+        }
+      },
+      "D20": {
+        "raw": {
+          "count": 1292,
+          "accuracy": 0.7708978328173375,
+          "macro_f1": 0.21765734265734266,
+          "nll": 0.6491433739760989,
+          "ece_15": 0.08077348519920938,
+          "brier_multiclass": 0.3338748326005482,
+          "recall_per_class": {
+            "D00": null,
+            "D10": null,
+            "D20": 0.7708978328173375,
+            "D40": null
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              143,
+              105,
+              996,
+              48
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "calibrated": {
+          "count": 1292,
+          "accuracy": 0.7708978328173375,
+          "macro_f1": 0.21765734265734266,
+          "nll": 0.6023384367277269,
+          "ece_15": 0.0319634811941474,
+          "brier_multiclass": 0.3233589183443176,
+          "recall_per_class": {
+            "D00": null,
+            "D10": null,
+            "D20": 0.7708978328173375,
+            "D40": null
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              143,
+              105,
+              996,
+              48
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "triage": {
+          "count": 1292,
+          "accepted": 955,
+          "reviewed": 337,
+          "coverage": 0.7391640866873065,
+          "review_fraction": 0.2608359133126935,
+          "accepted_accuracy": 0.8586387434554974,
+          "error_capture_rate": 0.543918918918919,
+          "accepted_errors": 135,
+          "pothole_recall_before_triage": null,
+          "potholes_correctly_classified_and_accepted_fraction": null,
+          "pothole_review_fraction": null
+        }
+      },
+      "D40": {
+        "raw": {
+          "count": 821,
+          "accuracy": 0.9086479902557856,
+          "macro_f1": 0.23803446075303128,
+          "nll": 0.2842710902234288,
+          "ece_15": 0.01680450428120972,
+          "brier_multiclass": 0.14127583538395777,
+          "recall_per_class": {
+            "D00": null,
+            "D10": null,
+            "D20": null,
+            "D40": 0.9086479902557856
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              40,
+              15,
+              20,
+              746
+            ]
+          ]
+        },
+        "calibrated": {
+          "count": 821,
+          "accuracy": 0.9086479902557856,
+          "macro_f1": 0.23803446075303128,
+          "nll": 0.2850817623514835,
+          "ece_15": 0.029208812042108765,
+          "brier_multiclass": 0.14351064025516247,
+          "recall_per_class": {
+            "D00": null,
+            "D10": null,
+            "D20": null,
+            "D40": 0.9086479902557856
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              40,
+              15,
+              20,
+              746
+            ]
+          ]
+        },
+        "triage": {
+          "count": 821,
+          "accepted": 703,
+          "reviewed": 118,
+          "coverage": 0.856272838002436,
+          "review_fraction": 0.14372716199756394,
+          "accepted_accuracy": 0.9559032716927454,
+          "error_capture_rate": 0.5866666666666667,
+          "accepted_errors": 31,
+          "pothole_recall_before_triage": 0.9086479902557856,
+          "potholes_correctly_classified_and_accepted_fraction": 0.8185140073081608,
+          "pothole_review_fraction": 0.14372716199756394
+        }
+      }
+    }
+  },
+  "selection": {
+    "target_accuracy": 0.9,
+    "min_accepted": 100,
+    "status": "target_met",
+    "rule": "maximum dev coverage with accepted accuracy >= target; equal confidence stays together",
+    "review_rule": "human_review if max(softmax(logits / temperature)) < review_threshold",
+    "scope": "provisional empirical dev policy; not a future-accuracy guarantee"
+  },
+  "test_evaluated": false
+}
