@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "dev_rows_checked": 5161,
+  "aggregate_runs_checked": 6,
+  "prediction_runs_recomputed": [
+    "frozen_seed0",
+    "layer4_seed0"
+  ],
+  "selected_macro_f1": 0.8165820336549664,
+  "mean_macro_f1_gain_points": 7.760007692299349,
+  "corrected": 678,
+  "regressed": 268,
+  "test_images_loaded": false,
+  "training_performed": false,
+  "limitations": [
+    "Other seeds checked from aggregate CSV only; raw logits are not committed.",
+    "Checkpoints, frozen tensor integrity and best epochs were not reverified locally."
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1"
+  }
+}

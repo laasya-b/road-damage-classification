@@ -40,7 +40,7 @@ Each folder has its own README.
 
 1. Get the patches and `P1/splits.csv` (see `P1/README.md`).
 2. Install the requirements: `pip install -r P3/requirements.txt` (`P4/plots.py` also needs `reportlab`).
-3. Train: see `P3/README.md`.
+3. Analyze the saved P3 evidence on CPU or reproduce training on a CUDA GPU: see [P3/README.md](P3/README.md). The [P3 notebook](P3/layer4_comparison.ipynb) now defaults to saved-result analysis; full training is an explicit option.
 4. Calibrate on dev: `python P4/calibrate.py`.
 5. Run the pipeline on dev, then on test (the test run needs `--allow-final-test` and the dev receipt). See `Final/final_test_run.ipynb`.
 
