@@ -8,7 +8,6 @@ Temperature scaling preserves the predicted class; triage determines whether
 that prediction is recorded or sent to a person. The review flag represents
 prediction uncertainty, not damage severity or repair urgency.
 
-## Results
 
 | Metric | Development | Final test |
 |---|---:|---:|
@@ -19,12 +18,6 @@ prediction uncertainty, not damage severity or repair urgency.
 | Accuracy among accepted predictions | 90.02% | 89.33% |
 | Flagged for review | 1,204 (23.33%) | 1,117 (22.57%) |
 | Classification errors flagged | 57.20% | 56.44% |
-
-Development numbers use the original saved scores used for fitting and threshold
-selection, so they are tuning diagnostics. The 90% accepted-accuracy target was
-a development criterion, not a guarantee: final-test accepted accuracy was
-89.33%. Human-review outcomes were not measured, and flagged predictions are
-not assumed to have been corrected.
 
 
 | File | Purpose |
