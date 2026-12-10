@@ -1,4 +1,3 @@
-"""Temperature calibration and confidence-based review; NumPy is the only dependency."""
 import csv
 import math
 from pathlib import Path
@@ -55,11 +54,6 @@ def nll(logits, labels, temperature=1.0):
 
 
 def fit_temperature(logits, labels):
-    """Minimize unweighted dev NLL over T in [0.01, 100] with golden-section search.
-
-    NLL is convex in inverse temperature; the positive log-T transform preserves
-    its unimodal ordering. Include T=1 and both bounds as explicit candidates.
-    """
     validate_logits(logits)
     labels = np.asarray(labels)
     if labels.shape != (len(logits),) or not np.isin(labels, range(4)).all():
@@ -82,7 +76,6 @@ def fit_temperature(logits, labels):
 
 
 def apply_triage(logits, temperature, review_threshold):
-    # nextafter(1, inf) is the documented all-review sentinel.
     if not math.isfinite(review_threshold) or not 0 <= review_threshold <= math.nextafter(1.0, math.inf):
         raise ValueError("Invalid review threshold.")
     prob = probabilities(logits, temperature)
@@ -92,7 +85,6 @@ def apply_triage(logits, temperature, review_threshold):
 
 
 def select_threshold(confidence, correct, target_accuracy=0.90, min_accepted=100):
-    """Maximize dev coverage subject to empirical accepted accuracy; ties stay together."""
     if not 0 < target_accuracy <= 1 or min_accepted < 1:
         raise ValueError("Target must be in (0,1] and min_accepted must be positive.")
     order = np.argsort(-confidence, kind="stable")

@@ -1,4 +1,3 @@
-"""Fit P4 settings on P3's selected dev scores, never on final-test scores."""
 import argparse
 import csv
 import hashlib
@@ -45,7 +44,6 @@ def fit(args):
     if labels is None:
         raise ValueError("Calibration needs the correct dev labels.")
     check_membership(rows, expected)
-    # Require every identifier, not merely valid paths, for this supervised fit.
     if any(any(k not in row for k in ("label", "country", "photo_id")) for row in rows):
         raise ValueError("Calibration inputs require label, country, and photo_id.")
     handoff = json.loads(Path(args.model_metrics).read_text(encoding="utf-8"))
@@ -110,57 +108,9 @@ def fit(args):
                  {"mode": "logits", "split": "dev", "final_test": False,
                   "checkpoint_verified": False, "source_logits_sha256": logits_hash,
                   "settings_sha256": sha256(out / "settings.json"), "split_sha256": split_hash,
-                  "validation_scope": "Saved dev scores only; image inference pending selected checkpoint."})
-    (out / "report.md").write_text(make_report(metrics, settings), encoding="utf-8")
+                  "validation_scope": "Saved dev scores only; this calibration run does not perform image inference."})
     print(json.dumps({"temperature": temperature, "threshold": threshold, "triage": metrics["triage"],
                       "output": str(out), "test_evaluated": False}, indent=2))
-
-
-def make_report(m, settings):
-    triage = m["triage"]
-    lines = ["# P4: Calibration, triage, and integration", "",
-             "Workspace: P4. Selected model: P3 layer4 seed 0, best epoch 4.", "",
-             "All numbers below use the same 5,161 development patches used for temperature fitting and threshold selection. "
-             "They are tuning diagnostics, not held-out performance estimates. P4 has not evaluated final-test images.", "",
-             "## Calibration", "",
-             f"Temperature T = **{m['temperature']:.8f}**, fitted by minimizing unweighted dev negative log likelihood. "
-             "Inference uses softmax(logits / T). The positive temperature preserves every predicted class.", "",
-             "| Dev metric | Raw | Calibrated |", "|---|---:|---:|"]
-    for key in ("accuracy", "macro_f1", "nll", "ece_15", "brier_multiclass"):
-        lines.append(f"| {key} | {m['raw'][key]:.6f} | {m['calibrated'][key]:.6f} |")
-    lines += ["", "ECE uses 15 equal-width confidence bins, weighted by patch count. Brier is the mean sum of squared probability errors across four classes.",
-              "", "## Provisional review policy", "",
-              f"Target: at least {settings['selection']['target_accuracy']:.0%} empirical accuracy among accepted dev predictions, "
-              f"with at least {settings['selection']['min_accepted']} accepted examples. "
-              "Choose the feasible threshold with the most accepted predictions; tied confidence values are kept together.", "",
-              f"Status: **{settings['selection']['status']}**. Review if calibrated confidence < **{m['review_threshold']:.8f}**. "
-              "If no threshold is feasible, the script routes every case to review using a threshold just above 1.", "",
-              f"Accepted: **{triage['accepted']:,} / {triage['count']:,}** ({triage['coverage']:.2%}). "
-              f"Review: **{triage['reviewed']:,}** ({triage['review_fraction']:.2%}).",
-              f"Accepted accuracy: **{triage['accepted_accuracy']:.2%}**." if triage["accepted_accuracy"] is not None else "No predictions accepted.",
-              f"Flagged fraction of all classification errors: **{triage['error_capture_rate']:.2%}**." if triage["error_capture_rate"] is not None else "No classification errors in this set.",
-              "", "| Country | Accepted | Review fraction | Accepted accuracy |", "|---|---:|---:|---:|"]
-    for country, result in m["groups"]["country"].items():
-        t = result["triage"]
-        accuracy = f"{t['accepted_accuracy']:.2%}" if t["accepted_accuracy"] is not None else "n/a"
-        lines.append(f"| {country} | {t['accepted']} | {t['review_fraction']:.2%} | {accuracy} |")
-    lines += ["", "A global accuracy target is not a per-country guarantee. "
-              "The country/class breakdown and pothole routing metrics are in metrics.json. "
-              "Human-review outcomes have not been measured; flagged cases are not assumed to be corrected.",
-              "", "## Integration status", "",
-              "Verified: selected saved dev logits -> calibrated probabilities -> review decision -> CSV with metadata. "
-              "Actual image -> classifier inference is implemented but remains unverified until John supplies the exact "
-              "layer4 seed-0 checkpoint and image files. The pipeline checks that dev image inference reproduces selected "
-              "scores before issuing a checkpoint validation receipt for the team's final run.", "",
-              "Inputs: precomputed P1 patches, or source photos plus supplied P1 boxes. "
-              "This is an annotated-box workflow, not an automatic detector. Triage routes uncertain predictions to "
-              "inspection; it does not estimate damage severity or repair urgency. "
-              "Calibration and rule-based triage do not add a second distinct neural job; the instructor's architecture "
-              "feedback still requires a team-level decision.", "",
-              "## Method reference", "",
-              "Guo et al., On Calibration of Modern Neural Networks, ICML 2017. "
-              "https://proceedings.mlr.press/v70/guo17a.html", ""]
-    return "\n".join(lines)
 
 
 def main():

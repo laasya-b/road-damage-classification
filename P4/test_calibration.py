@@ -1,4 +1,3 @@
-"""Numerical and policy checks; run from the repository root."""
 import csv
 import math
 import tempfile
@@ -17,7 +16,6 @@ except ImportError:
 
 class CalibrationTests(unittest.TestCase):
     def test_temperature_recovers_known_probability(self):
-        # 80% class-0 observations, with raw scores encoding 16:1 odds.
         logits = np.tile([math.log(16), 0, -1000, -1000], (100, 1))
         labels = np.array([0] * 80 + [1] * 20)
         temperature = fit_temperature(logits, labels)
@@ -37,7 +35,6 @@ class CalibrationTests(unittest.TestCase):
         threshold, status, _ = select_threshold(confidence, correct, 0.9, 1)
         self.assertEqual(threshold, 0.9)
         self.assertEqual(status, "target_met")
-        # Cannot accept only the correct member of the two-way .8 tie.
         self.assertEqual(int((confidence >= threshold).sum()), 1)
 
     def test_maximum_feasible_coverage_not_first_feasible_threshold(self):
@@ -54,7 +51,6 @@ class CalibrationTests(unittest.TestCase):
         self.assertTrue(apply_triage(logits, 1.0, threshold)[3].all())
 
     def test_known_metrics(self):
-        # Uniform predictions give NLL log(4), ECE .75 if every label is D00.
         metrics = classification_metrics(np.zeros((8, 4)), np.zeros(8, dtype=int))
         self.assertAlmostEqual(metrics["nll"], math.log(4))
         self.assertAlmostEqual(metrics["ece_15"], 0.75)

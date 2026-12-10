@@ -1,9 +1,3 @@
-"""Optional reproducible SVG charts for P4's development-set diagnostics.
-
-Only plotting needs ReportLab; calibration and inference do not import it.
-Run: python P4/plots.py --results P4/results
-"""
-
 import argparse
 import csv
 import json
@@ -11,7 +5,6 @@ from pathlib import Path
 
 
 def make_plots(results_dir):
-    """Create reliability.svg and accuracy_coverage.svg from saved numeric results."""
     try:
         from reportlab.graphics import renderSVG
         from reportlab.graphics.charts.lineplots import LinePlot
@@ -101,7 +94,6 @@ def make_plots(results_dir):
                     if int(row["accepted"]) > 0 and row["accepted_accuracy"] not in ("", "None", "null"))
     if not points:
         raise ValueError("Threshold sweep has no accepted predictions to plot")
-    # Use every threshold when available; thinning is unnecessary for this small dev set.
     target = float(metrics.get("selection", {}).get("target_accuracy", 0.9))
     plot.data = [points, [(0, target), (1, target)]]
     plot.lines[0].strokeColor = blue

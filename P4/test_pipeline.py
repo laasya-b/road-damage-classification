@@ -1,5 +1,3 @@
-"""Integration checks: output routing, metadata preservation and final-test gates."""
-
 import csv
 import importlib.util
 import json
@@ -89,14 +87,11 @@ class PipelineChecks(unittest.TestCase):
     def test_raw_crop_matches_shifted_square_resize_and_jpeg(self):
         from PIL import Image
 
-        # A tall damage box near the upper-right image edge: the 50.6-pixel
-        # square must shift left and down rather than use black padding.
         pixels = np.random.default_rng(18).integers(0, 256, (80, 128, 3), dtype=np.uint8)
         image = Image.fromarray(pixels)
         box = dict(xmin="110", ymin="2", xmax="126", ymax="48")
         actual = pipeline.crop_like_p1(image, box)
         expected_file = self.root / "p1_patch.jpg"
-        # P1's int truncation gives (77, 0, 128, 50), then LANCZOS and JPEG95.
         image.crop((77, 0, 128, 50)).resize((224, 224), Image.Resampling.LANCZOS).save(
             expected_file, quality=95
         )
