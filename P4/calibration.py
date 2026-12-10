@@ -1,3 +1,4 @@
+"""Implements temperature fitting, calibrated probabilities, threshold selection, and metrics"""
 import csv
 import math
 from pathlib import Path

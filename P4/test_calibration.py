@@ -1,3 +1,4 @@
+"""Checks numerical behavior, temperature fitting, threshold selection, and input validation"""
 import csv
 import math
 import tempfile

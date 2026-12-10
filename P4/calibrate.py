@@ -1,3 +1,4 @@
+"""Fit temperature and the review threshold on dev scores and export results"""
 import argparse
 import csv
 import hashlib
